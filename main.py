@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 
 from pydantic import BaseModel
-from pydantic import FastAPI
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from models import init_db
@@ -14,7 +14,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI("Моя стройка", lifespan=lifespan)
+app = FastAPI(title="Моя стройка", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
